@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Guess Master ULTRA ⚡️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href='data:application/manifest+json,{
+  "name":"Guess Master ULTRA","short_name":"GuessUltra","start_url":".","display":"standalone",
+  "theme_color":"#2563eb","background_color":"#667eea",
+  "icons":[{"src":"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9IiMyNTYzZWIiLz4KPHRleHQgeD0iOTYiIHk9IjExMiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNjQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5HPC90ZXh0Pgo8L3N2Zz4i","sizes":"192x192","type":"image/svg+xml"}],
+  "categories":["game","casual"],
+  "shortcuts":[{"name":"Play Now","short_name":"Play","description":"Quick game","url":"./#play","icons":[{"src":"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHZpZXdCb3g9IjAgMCA5NiA5NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSI0IiBmaWxsPSIjMjU2M2ViIi8+PHRleHQgeD0iNDgiIHk9IjU4IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMiIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlA8L3RleHQ+PC9zdmc+" ,"sizes":"96x96"}]}]}
+'>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="GuessUltra">
+
+<style>
+:root{
+  --primary:#2563eb;--primary-dark:#1d4ed8;--success:#10b981;--danger:#ef4444;--warning:#f59e0b;--purple:#8b5cf6;
+  --bg-home:linear-gradient(135deg,#667eea 0%,#764ba2 30%,#f093fb 60%,#f5576c 100%);--bg-game:linear-gradient(135deg,#ff9a9e 0%,#fecfef 34%,#fecfef 66%,#fad0c4 100%);
+  --bg-win:linear-gradient(135deg,#a8edea 0%,#fed6e3 33%,#ffecd2 66%,#d299c2 100%);--bg-shop:linear-gradient(135deg,#ffecd2 0%,#fcb69f 33%,#ff9ff3 66%,#a1c4fd 100%);
+  --bg-daily:linear-gradient(135deg,#ffecd2 0%,#fcb69f 33%,#a1c4fd 66%,#c2e9fb 100%);--bg-tournament:linear-gradient(135deg,#ff9a8b 0%,#fecfef 33%,#ffecd2 66%,#ffeaa7 100%);
+  --bg-practice:linear-gradient(135deg,#a1c4fd 0%,#c2e9fb 33%,#fbc2eb 66%,#fdcbf1 100%);--bg-leaderboard:linear-gradient(135deg,#d299c2 0%,#fef9d7 50%,#f8b500 100%);
+  --card:#ffffffcc;--card-dark:#1e293b88;--text:#1e293b;--text-dark:#f8fafc;--glass:rgba(255,255,255,0.25);
+  --gold:#f59e0b;--diamond:#06b6d4;--neon:#a855f7;--bronze:#cd7f32;--silver:#c0c0c0;--platinum:#e5e4e2;
+}
+[data-theme="dark"]{--card:#1e293bcc;--text:#f8fafc;--glass:rgba(255,255,255,0.1);}
+* {box-sizing:border-box;}
+body{margin:0;font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,'Roboto',sans-serif;background:var(--bg-home);transition:all .6s cubic-bezier(0.4,0,0.2,1);overflow-x:hidden;position:relative;}
+body.game{background:var(--bg-game);}body.win{background:var(--bg-win);}body.shop{background:var(--bg-shop);}body.daily{background:var(--bg-daily);}
+body.tournament{background:var(--bg-tournament);}body.practice{background:var(--bg-practice));}body.leaderboard{background:var(--bg-leaderboard);}
+
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 20% 80%,rgba(120,119,198,.35) 0%,transparent 45%),radial-gradient(circle at 80% 20%,rgba(255,119,198,.35) 0%,transparent 45%),radial-gradient(circle at 40% 40%,rgba(120,219,255,.25) 0%,transparent 45%),radial-gradient(circle at 60% 80%,rgba(255,165,0,.2) 0%,transparent 45%);pointer-events:none;z-index:-1;animation:float 25s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg) scale(1);}25%{transform:translateY(-15px) rotate(0.5deg) scale(1.02);}50%{transform:translateY(-5px) rotate(-0.5deg) scale(0.98);}75%{transform:translateY(-25px) rotate(0.3deg) scale(1.03);}}
+
+.container{max-width:440px;margin:12px auto;background:var(--card);border-radius:32px;padding:32px;box-shadow:0 35px 70px rgba(0,0,0,.3);backdrop-filter:blur(25px);border:1px solid var(--glass);animation:fadeInUp 0.8s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(50px) scale(0.9) rotateX(10deg);}to{opacity:1;transform:translateY(0) scale(1) rotateX(0deg);}}
+
+h1,h2,h3,h4,h5{text-align:center;color:var(--text);margin:0 0 24px 0;font-weight:900;text-shadow:0 4px 20px rgba(0,0,0,.15);}
+h1{font-size:36px;background:linear-gradient(135deg,#667eea,#764ba2,#f093fb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+h2{font-size:28px;background:linear-gradient(135deg,var(--primary),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+h3,h4{font-size:22px;margin:20px 0 16px 0;}
+
+button{width:100%;padding:18px 28px;margin:10px 0;border:none;border-radius:24px;font-size:20px;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;cursor:pointer;transition:all .4s cubic-bezier(0.4,0,0.2,1);box-shadow:0 8px 25px rgba(37,99,235,.45);position:relative;overflow:hidden;}
+button::before{content:'';position:absolute;top:0;left:-120%;width:120%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transition:left .8s ease;}
+button:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 16px 45px rgba(37,99,235,.6);}
+button:hover::before{left:120%;}
+button:active{transform:translateY(-2px) scale(1.01);}
+button:disabled{background:linear-gradient(135deg,#9ca3af,#6b7280);cursor:not-allowed;transform:none;box-shadow:0 4px 12px rgba(107,114,128,.3);}
+button.secondary{background:linear-gradient(135deg,#64748b,#475569);}
+button.gold{background:linear-gradient(135deg,var(--gold),#d97706);box-shadow:0 8px 25px rgba(245,158,11,.6);}
+button.diamond{background:linear-gradient(135deg,var(--diamond),#0891b2);box-shadow:0 8px 25px rgba(20,184,166,.6);}
+button.neon{background:linear-gradient(135deg,var(--neon),#9333ea);box-shadow:0 8px 25px rgba(168,85,247,.6);}
+button.platinum{background:linear-gradient(135deg,var(--platinum),#d4d2cd);color:#1e293b;box-shadow:0 8px 25px rgba(229,228,226,.6);}
+
+input{width:100%;padding:24px;border-radius:24px;border:2px solid var(--glass);transition:all .4s;font-size:22px;text-align:center;background:var(--glass);backdrop-filter:blur(15px);box-shadow:0 8px 25px rgba(0,0,0,.15);}
+input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 8px rgba(37,99,235,.25),0 12px 40px rgba(0,0,0,.2);transform:scale(1.03);}
+input.error{border-color:var(--danger);box-shadow:0 0 0 8px rgba(239,68,68,.4);}
+input.success{border-color:var(--success);box-shadow:0 0 0 8px rgba(16,185,129,.4);}
+
+.timer,.lives,.energy{font-size:24px;font-weight:900;text-align:center;margin:20px 0;text-shadow:0 4px 15px rgba(0,0,0,.2);}
+.timer.red{color:var(--danger);animation:pulse 1.2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.75;transform:scale(1.08);}}
+.lives{display:flex;align-items:center;justify-content:center;gap:16px;font-size:22px;}
+.energy{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--gold);background:linear-gradient(135deg,rgba(245,158,11,.25),rgba(251,191,36,.25));padding:16px;border-radius:20px;box-shadow:0 8px 25px rgba(245,158,11,.3);}
+
+.progress{height:14px;background:linear-gradient(90deg,rgba(255,255,255,.6),rgba(255,255,255,.3));border-radius:14px;overflow:hidden;margin:24px 0;box-shadow:inset 0 4px 12px rgba(0,0,0,.25),0 6px 20px rgba(255,255,255,.4);}
+.bar{height:100%;background:linear-gradient(90deg,var(--primary),var(--success),var(--gold),var(--diamond),var(--neon));transition:width .6s cubic-bezier(0.4,0,0.2,1);box-shadow:0 0 30px rgba(37,99,235,.7);border-radius:14px;}
+
+.card{background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(255,255,255,.87));backdrop-filter:blur(30px);padding:28px;border-radius:28px;margin:24px 0;border:1px solid var(--glass);box-shadow:0 20px 60px rgba(0,0,0,.2);}
+[data-theme="dark"] .card{background:linear-gradient(135deg,rgba(30,41,59,.97),rgba(15,23,42,.92));border:1px solid rgba(255,255,255,.2);}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:20px;margin:28px 0;}
+.stat-card{padding:28px;text-align:center;border-radius:28px;background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f093fb 100%);color:#fff;box-shadow:0 20px 60px rgba(102,126,234,.6);transition:all .4s;position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,transparent,#fff,#ffd700,transparent);}
+.stat-card h4{font-size:36px;margin:0;font-weight:900;text-shadow:0 6px 25px rgba(0,0,0,.5);}
+
+.rank-badge{position:absolute;top:20px;right:20px;padding:16px 24px;border-radius:30px;font-size:18px;font-weight:900;color:#fff;text-shadow:0 4px 15px rgba(0,0,0,.6);box-shadow:0 12px 40px rgba(0,0,0,.4);}
+.rank-bronze{background:linear-gradient(135deg,var(--bronze),#b5651d);}.rank-silver{background:linear-gradient(135deg,var(--silver),#a8a8a8);}.rank-gold{background:linear-gradient(135deg,var(--gold),#d97706);}
+.rank-platinum{background:linear-gradient(135deg,var(--platinum),#d4d2cd);color:#1e293b;}.rank-diamond{background:linear-gradient(135deg,var(--diamond),#0e7490);}
+
+.particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1000;}
+.particle{width:14px;height:14px;border-radius:50%;position:absolute;background:var(--success);animation:particleFloat 5s cubic-bezier(0.25,0.46,0.45,0.94) infinite;box-shadow:0 0 20px rgba(16,185,129,1);}
+
+@keyframes particleFloat{0%{transform:translateY(100vh) scale(0) rotate(0deg);opacity:1;}20%{opacity:1;}80%{opacity:1;}100%{transform:translateY(-100px) scale(1) rotate(1080deg);opacity:0;}}
+
+.flip-container{position:relative;width:160px;height:160px;margin:32px auto;perspective:1400px;}
+.flip-card{width:100%;height:100%;position:relative;transition:transform 1.4s cubic-bezier(0.25,0.46,0.45,0.94);transform-style:preserve-3d;}
+.flip-card.flipped{transform:rotateY(360deg) rotateX(180deg) scale(1.15);}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:900;text-shadow:0 6px 25px rgba(0,0,0,.6);box-shadow:0 20px 60px rgba(0,0,0,.4);}
+.flip-front{background:linear-gradient(135deg,#e2e8f0,#f1f5f9);}
+.flip-back{background:linear-gradient(135deg,var(--success),#059669);color:#fff;transform:rotateY(180deg);}
+
+.vibrate{animation:vibrate .15s infinite;}@keyframes vibrate{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}
+.shake{animation:shake 1s cubic-bezier(0.36,0.07,0.19,0.97);}@keyframes shake{0%,100%{transform:translateX(0);}10%,30%,50%,70%,90%{transform:translateX(-16px);}20%,40%,60%,80%{transform:translateX(16px);}}
+.bounce{animation:bounce 1.4s cubic-bezier(0.68,-0.55,0.265,1.55);}@keyframes bounce{0%,20%,50%,80%,100%{transform:translateY(0);}40%{transform:translateY(-30px);}60%{transform:translateY(-15px);}}
+
+.shop-item{display:flex;justify-content:space-between;align-items:center;padding:24px;border-radius:24px;margin:16px 0;background:var(--glass);transition:all .4s cubic-bezier(0.4,0,0.2,1);cursor:pointer;position:relative;overflow:hidden;}
+.shop-item::before{content:'';position:absolute;left:0;top:0;width:0;height:100%;background:linear-gradient(90deg,rgba(37,99,235,.4),transparent);transition:width .6s;}
+.shop-item:hover{transform:translateX(12px) scale(1.04);box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.shop-item:hover::before{width:100%;}
+.shop-item.purchasable{cursor:pointer;border:3px solid rgba(37,99,235,.6);}.shop-item.locked{opacity:.65;cursor:not-allowed;}
+.shop-item.purchasable:hover{background:rgba(37,99,235,.2);}
+
+.leaderboard-item{display:flex;justify-content:space-between;padding:24px;border-radius:24px;margin:12px 0;background:var(--glass);transition:all .3s;}
+.leaderboard-item:hover{transform:translateX(8px);box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.leaderboard-rank{position:relative;}
+.leaderboard-rank:nth-child(1) .rank-medal{background:linear-gradient(135deg,#ffd700,#ffed4a);color:#b8860b;}
+.leaderboard-rank:nth-child(2) .rank-medal{background:linear-gradient(135deg,#c0c0c0,#a8a8a8);color:#404040;}
+.leaderboard-rank:nth-child(3) .rank-medal{background:linear-gradient(135deg,#cd7f32,#b5651d);color:#fff;}
+.rank-medal{padding:8px 16px;border-radius:20px;font-weight:900;font-size:18px;margin-right:16px;min-width:45px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.4);}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+</style>
+</head>
+
+<body class="home">
+<div id="app"></div>
+<div id="particles" class="particles"></div>
+
+<script>
+/* ================= PRODUCTION-GRADE UTILITIES ================= */
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const load=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));
+const gid=id=>document.getElementById(id);
+const playSound=(freq=800,duration=200,volume=0.4)=>{
+  if(!load("sound",true))return;
+  try{const audioCtx=new(window.AudioContext||window.webkitAudioContext)();const oscillator=audioCtx.createOscillator();const gainNode=audioCtx.createGain();
+  oscillator.connect(gainNode);gainNode.connect(audioCtx.destination);oscillator.frequency.setValueAtTime(freq,audioCtx.currentTime);gainNode.gain.setValueAtTime(volume,audioCtx.currentTime);gainNode.gain.exponentialRampToValueAtTime(0.01,audioCtx.currentTime+duration/1000);oscillator.start();setTimeout(()=>oscillator.stop(),duration);}catch(e){}
+};
+const vibrate=(pattern=[80,40,80])=>"vibrate"in navigator&&navigator.vibrate(pattern);
+const showParticles=(count=60,duration=6000)=>{
+  const particles=gid("particles");particles.innerHTML="";
+  for(let i=0;i<count;i++){
+    const p=document.createElement("div");p.className="particle";p.style.left=`${Math.random()*100}%`;p.style.background=`hsl(${Math.random()*360},85%,70%)`;p.style.animationDelay=`${Math.random()*2}s`;p.style.animationDuration=`${4+Math.random()*2}s`;particles.appendChild(p);setTimeout(()=>p.remove(),duration);
+  }
+};
+const setTheme=(theme)=>{
+  save("theme",theme);document.documentElement.setAttribute("data-theme",theme);
+  document.querySelectorAll('.theme-toggle').forEach(btn=>btn.style.background=theme===btn.dataset.theme?'var(--primary)':'#64748b');
+};
+const debounce=(func,wait)=>{let timeout;return(...args)=>{clearTimeout(timeout);timeout=setTimeout(()=>func.apply(this,args),wait);};};
+
+/* ================= CLOUD-READY GAME STATE ================= */
+let gameState={coins:load("coins",2500),energy:load("energy",50),level:load("level",1),rank:"bronze",dailyStreak:load("dailyStreak",0),lastDaily:"",tournamentScore:0,themes:[],shop:{hints:5,lives:2,skips:1},achievements:[],totalGames:0,avatars:[],cloudSyncToken:load("cloudSyncToken",""),lastCloudSync:0};
+function saveState(debounceSave=true){save("gameState",gameState);if(debounceSave)debouncedSaveCloud();}
+
+const debouncedSaveCloud=debounce(()=>{
+  gameState.lastCloudSync=Date.now();save("cloudSyncToken",gameState.cloudSyncToken||`sync_${Date.now()}_${Math.random().toString(36).slice(2)}`);
+},2000);
+
+/* ================= ADVANCED ENERGY & OFFLINE TRACKING ================= */
+function updateEnergy(){
+  const now=+new Date();const lastEnergy=load("lastEnergy",now);const elapsed=(now-lastEnergy)/1000/60;
+  const offlineEnergy=Math.floor(Math.min(elapsed/2.5,50)*5); // 5 energy every 12.5 mins offline
+  gameState.energy=Math.min(50,gameState.energy+offlineEnergy);save("lastEnergy",now);saveState();
+}
+setInterval(updateEnergy,30000);updateEnergy();
+
+// Service Worker for offline + push simulation
+if('serviceWorker' in navigator){navigator.serviceWorker.register('data:text/javascript;base64,dmFyIHNlbGY9dGhpcztzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ21lc3NhZ2UnLCllPT57KGVkYXRhLmRhdGE9PSdwdXNoJyl7c2V0VGltZW91dCgoKT0+e3ZhciBub3RpZnk9bmV3IE5vdGlmaWNhdGlvbign8J+lIChHdyBHYXNzIE1hc3RlciBVUExUQVch8J+hoSBZb3UgZ290IDEwMEAgZW5lcmd5IScpO30sMTAwMCk7fSk7fSk7');}
+
+/* ================= ENHANCED DAILY REWARDS ================= */
+function checkDailyRewards(){
+  const today=new Date().toDateString();if(gameState.lastDaily===today)return {claimed:true};
+  const yesterday=new Date(Date.now()-86400000).toDateString();
+  gameState.dailyStreak=gameState.lastDaily===yesterday?gameState.dailyStreak+1:1;
+  const rewards=[100,200,400,150,300,200,2500,500,800,400];
+  const bonus=gameState.dailyStreak===7?{lives:3,coins:1000,energy:25}:{};
+  gameState.coins+=rewards[gameState.dailyStreak%10]||200+bonus.coins||0;
+  if(bonus.lives)gameState.shop.lives+=bonus.lives;
+  if(bonus.energy)gameState.energy=Math.min(50,gameState.energy+bonus.energy);
+  gameState.lastDaily=today;saveState();playSound(1500,1000,0.6);vibrate([150,100,150]);
+  return {claimed:false,reward:rewards[gameState.dailyStreak%10]||200,streak:gameState.dailyStreak};
+}
+
+/* ================= PRESTIGE RANKING SYSTEM ================= */
+const ranks=["bronze","silver","gold","platinum","diamond"];
+const rankReqs=[0,1000,3500,10000,25000];
+function updateRank(){
+  const score=gameState.level*150+gameState.dailyStreak*75+gameState.totalGames*20+(gameState.achievements?.length||0)*100;
+  const newRank=ranks[Math.min(ranks.findIndex((r,i)=>score>=rankReqs[i]),ranks.length-1)];
+  if(newRank!==gameState.rank){gameState.rank=newRank;achievement(`🎖️ ${newRank.toUpperCase()} RANK!`);playSound(1800,1200,0.7);showParticles(100);}
+  saveState();
+}
+
+/* ================= INITIALIZE PRODUCTION APP ================= */
+checkDailyRewards();setTheme(load("theme","light"));updateRank();
+
+/* ================= ULTRA LEVEL ENGINE ================= */
+let secret,lives,maxLives,time,timer,attempts,minRange,maxRange,hintCount=0,nearMisses=0,currentMode="",avatarIndex=0;
+function initLevel(bg,min,max,lv,t,progress,win,fail,mode="classic"){
+  updateEnergy();const daily=checkDailyRewards();if(daily.claimed&&mode==="daily")return showWin("🌟 Daily Already Complete!","100","Come back tomorrow!");
+  currentMode=mode;minRange=min;maxRange=max;secret=Math.floor(Math.random()*(max-min+1))+min;lives=maxLives=lv+(gameState.shop.lives>0?1:0);time=t;attempts=0;hintCount=0;nearMisses=0;avatarIndex=(avatarIndex+1)%5;
+  if(gameState.energy<5&&mode!=="practice"){showShop("lowEnergy");return;}
+  if(mode!=="practice"){gameState.energy-=5;gameState.shop.lives=Math.max(0,gameState.shop.lives-1);}
+  document.body.className=mode;saveState();
+  
+  gid("app").innerHTML=`
+  <div class="container bounce">
+    <button class="rank-badge rank-${gameState.rank}" style="position:absolute;top:20px;right:20px;font-size:16px;">${gameState.rank.toUpperCase()} 🎖️</button>
+    <button class="home-btn" onclick="home()" style="position:absolute;top:20px;left:20px;background:none;font-size:28px;color:var(--text);border:none;cursor:pointer;padding:12px;">🏠</button>
+    <h1>${{classic:"🎮 CLASSIC",daily:"🌟 DAILY",tournament:"⚔️ TOURNAMENT",practice:"🎯 PRACTICE",shop:"🛒 SHOP",leaderboard:"👥 RANKINGS"}[mode]||"⚡️ ULTRA"}</h1>
+    <div class="progress"><div class="bar" id="progress" style="width:${progress}%"></div></div>
+    <div class="energy">⚡ ${gameState.energy}/50</div>
+    <div class="timer" id="timer">${t?`⏱ ${t}`:""}</div>
+    <div class="lives">❤️ <span id="l">${lives}</span> | ⚡ <span id="a">${attempts}</span> | 💡 <span id="h">${gameState.shop.hints||0}</span></div>
+    <div class="flip-container"><div class="flip-card" id="flipcard"><div class="flip-front">?</div><div class="flip-back" id="secret-display"></div></div></div>
+    <div class="card">
+      <p class="sr-only" id="instructions">Enter number between ${min} and ${max}</p>
+      <input id="g" type="number" min="${min}" max="${max}" placeholder="🔮 Guess the secret..." aria-describedby="instructions" autocomplete="off">
+      <button onclick="guess('${win||''}','${fail||''}',true)">🎯 GUESS NOW</button>
+      ${hintCount<4?`<button class="secondary" onclick="showHint()">💡 HINT (${hintCount}/4)</button>`:""}
+      ${gameState.shop.skips>0?`<button class="gold" onclick="useSkip()">⏭️ SKIP (${gameState.shop.skips})</button>`:""}
+      ${gameState.shop.hints>0?`<button class="diamond" onclick="useHintPack()">💎 HINT PACK</button>`:""}
+    </div>
+    <div id="msg"></div>
+  </div>`;
+  gid("g").focus();
+  if(t){
+    timer=setInterval(()=>{
+      time--;let el=gid("timer");el.innerText="⏱ "+time;if(time<=10){el.classList.add("red");playSound(500,100,0.2);}
+      if(time<=0){clearInterval(timer);if(fail)window[fail]();}
+    },1000);
+  }
+}
+
+function showHint(){
+  if(hintCount>=4||gameState.shop.hints<=0){gid("msg").innerText="❌ No hints left!";playSound(300,200);return;}
+  hintCount++;gameState.shop.hints--;const guess=+gid("g").value||(minRange+maxRange)/2;const diff=Math.abs(secret-guess);
+  let hint="";if(diff<=1){hint="🔥🔥 TOUCHING IT!";nearMisses=4;}else if(diff<=3)hint="🔥 SO CLOSE!";else if(diff<=7)hint="🌡️ HOT ZONE!";else hint=secret>guess?"⬆️ HIGHER":"⬇️ LOWER";
+  gid("msg").innerText=hint;playSound(800,500);vibrate([80,40,80]);saveState();
+}
+
+function useHintPack(){gameState.shop.hints+=10;saveState();gid("msg").innerText="💎 +10 Hints!";playSound(1200,600);}
+function useSkip(){gameState.shop.skips--;gameState.coins+=150;saveState();achievement("Skip Master");home();}
+
+function guess(win,fail,hints){
+  let input=gid("g");let g=Number(input.value);
+  if(!g||!input.value.trim()||isNaN(g)||g<minRange||g>maxRange){
+    input.classList.add("error","shake");setTimeout(()=>input.classList.remove("error","shake"),1000);playSound(280,250);vibrate([150]);return;
+  }
+  input.classList.add("success");setTimeout(()=>input.classList.remove("success"),500);input.value="";attempts++;gid("a").innerText=attempts;gid("h").innerText=gameState.shop.hints||0;gid("progress").style.width=`${Math.max(0,(time||40)/40*100)}%`;
+  
+  if(g===secret){
+    clearInterval(timer);playSound(1600,1200,0.8);vibrate([120,60,120,60,120]);showParticles(120,8000);gid("flipcard").classList.add("flipped");gid("secret-display").innerText=secret;
+    let acc=Math.round((lives/maxLives)*100);if(nearMisses>=4)acc=100;gameState.coins+=Math.floor(acc*4)+50;gameState.totalGames++;gameState.level++;nearMisses=0;
+    setTimeout(()=>win?window[win](acc):showWin("🎉 ULTRA PERFECT!",acc,"+200 Coins!"),1600);
+  }else{
+    lives--;gid("l").innerText=lives;gid("msg").innerText=g>secret?"📉 TOO HIGH":"📈 TOO LOW";playSound(450,300);vibrate([60]);
+    const diff=Math.abs(g-secret);if(diff<=2)nearMisses++;else if(nearMisses>0)nearMisses=Math.max(0,nearMisses-1);
+    if(lives<=0){clearInterval(timer);setTimeout(()=>fail?window[fail]():home(),1200);}else gid("g").focus();
+  }
+}
+
+/* ================= PRODUCTION SCREENS ================= */
+function home(){
+  updateEnergy();const daily=checkDailyRewards();updateRank();document.body.className="home";
+  const stats=load("stats",{games:0,wins:0,best:0,totalAcc:0,streak:0,avatars:[]});
+  gid("app").innerHTML=`
+  <div class="container">
+    <h1>⚡️ Guess Master ULTRA</h1>
+    <div class="rank-badge rank-${gameState.rank}" style="position:static;display:block;margin:0 auto 32px;padding:24px;font-size:22px;width:fit-content;">${gameState.rank.toUpperCase()} 🎖️</div>
+    
+    <div class="card">
+      <input placeholder="👤 Your Legend Name" value="${load("username","ULTRA Master")}" id="username" oninput="save('username',this.value)" style="margin-bottom:20px;">
+      <div style="display:flex;gap:20px;">
+        <button class="theme-toggle" onclick="setTheme('light')" data-theme="light" style="flex:1;padding:20px 16px;font-size:24px;">☀️</button>
+        <button class="theme-toggle" onclick="setTheme('dark')" data-theme="dark" style="flex:1;padding:20px 16px;font-size:24px;">🌙</button>
+      </div>
+      <button onclick="toggleSound()" style="margin-top:16px;">🔊 ${load("sound",true)?'ON':'OFF'}</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><h4>${stats.wins||0}</h4><div>🏆 Wins</div></div>
+      <div class="stat-card"><h4>${Math.round(stats.totalAcc/stats.games||0)}%</h4><div>🎯 Average</div></div>
+      <div class="stat-card"><h4>${gameState.coins}</h4><div>⚡ Coins</div></div>
+      <div class="stat-card"><h4>${gameState.dailyStreak}</h4><div>🔥 Streak</div></div>
+      <div class="stat-card"><h4>${gameState.energy}</h4><div>⚡ Energy</div></div>
+      <div class="stat-card"><h4>${gameState.level}</h4><div>⭐ Level</div></div>
+    </div>
+
+    <button onclick="startClassic()">🎮 Classic Lv.${gameState.level}</button>
+    <button onclick="dailyChallenge()">🌟 Daily Challenge</button>
+    <button class="gold" onclick="showShop()">🛒 Shop (${gameState.coins}⚡)</button>
+    <button onclick="tournament()">⚔️ Tournament</button>
+    <button class="diamond" onclick="practiceMode()">🎯 Free Practice</button>
+    <button class="platinum" onclick="showLeaderboard()">👥 Global Rankings</button>
+    <button onclick="shareScore()">📱 Share Legend</button>
+
+    <div class="card" style="margin-top:32px;">
+      <h3>🎁 Daily Reward</h3>
+      <p>Day <strong style="font-size:28px;">${gameState.dailyStreak}</strong>: <strong style="font-size:28px;">${checkDailyRewards().reward||250} Coins</strong></p>
+      <button class="neon" onclick="checkDailyRewards();showParticles(50);">💎 CLAIM NOW</button>
+    </div>
+  </div>`;
+}
+
+function startClassic(){
+  const levels=[[0,12,6,50],[55,75,5,45],[90,160,4,40],[180,320,4,35],[2,60,6,55]];
+  const lvl=levels[(gameState.level-1)%levels.length];initLevel("var(--bg-game)",lvl[0],lvl[1],lvl[2],lvl[3],85,"winClassic","failClassic","classic");
+}
+function winClassic(acc){saveLB("global",acc);achievement("Classic Master");showWin("🎮 CLASSIC VICTORY!",acc,"+300 Coins!");}
+function failClassic(){showWin("😤 So Close!",0,"Practice makes perfect!");}
+
+function dailyChallenge(){
+  if(gameState.energy<5){alert("⚡ Need 5 Energy!
+💡 Regenerates every 12 minutes");return;}
+  if(load("dailyComplete","")===new Date().toDateString()){alert("🌟 Daily already conquered today!");return;}
+  initLevel("var(--bg-daily)",8,92,4,80,100,"winDaily","failDaily","daily");
+}
+function winDaily(acc){save("dailyComplete",new Date().toDateString());saveLB("daily",acc);achievement("Daily Legend");showWin("🌟 DAILY CHAMPION!",acc,"+500 Coins + Streak!");}
+function failDaily(){showWin("🌟 Try Tomorrow!",0,"Daily resets at midnight!");}
+
+function practiceMode(){initLevel("var(--bg-practice)",1,150,99,0,60,acc=>showWin("🎯 PRACTICE PERFECT",acc,"Unlimited mode!"),()=>home(),"practice");}
+function tournament(){initLevel("var(--bg-tournament)",1,300,5,100,100,acc=>{gameState.tournamentScore+=acc;showWin("⚔️ TOURNAMENT WIN!",acc,`Total: ${gameState.tournamentScore}pts`);},()=>home(),"tournament");}
+
+function showShop(reason=""){
+  document.body.className="shop";
+  gid("app").innerHTML=`
+  <div class="container">
+    <button onclick="home()" style="position:absolute;top:20px;left:20px;background:none;font-size:28px;color:var(--text);">🏠</button>
+    <h1>🛒 ULTRA SHOP</h1>
+    <div class="energy" style="font-size:22px;margin-bottom:32px;">⚡ ${gameState.energy}/50 | 💰 ${gameState.coins} Coins</div>
+    
+    <div class="card">
+      <h3>🎁 Power Boosts</h3>
+      <div class="shop-item ${gameState.coins>=100?'purchasable':''}" onclick="${gameState.coins>=100?'buyItem(0)':''}">
+        <span>💡 Hint Pack x15</span><span>100⚡</span>
+      </div>
+      <div class="shop-item ${gameState.coins>=200?'purchasable':''}" onclick="${gameState.coins>=200?'buyItem(1)':''}">
+        <span>❤️ Lives +3</span><span>200⚡</span>
+      </div>
+      <div class="shop-item ${gameState.coins>=150?'purchasable':''}" onclick="${gameState.coins>=150?'buyItem(2)':''}">
+        <span>⏭️ Instant Skip</span><span>150⚡</span>
+      </div>
+      <div class="shop-item ${gameState.coins>=750?'purchasable':''}" onclick="${gameState.coins>=750?'buyItem(3)':''}">
+        <span>⭐ Full Energy</span><span>750⚡</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🎨 Avatar Packs</h3>
+      <div class="shop-item locked">👑 Legend Pack</div>
+      <div class="shop-item locked">🚀 Space Pack</div>
+      <div class="shop-item locked">⚡️ Neon Pack</div>
+    </div>
+
+    <button onclick="home()" class="secondary" style="margin-top:32px;">← Continue Quest</button>
+  </div>`;
+}
+
+function buyItem(type){
+  const prices=[100,200,150,750];const names=["15 Hints","3 Lives","1 Skip","Full Energy"];
+  if(gameState.coins<prices[type]){alert("💰 Need more coins warrior!");return;}
+  gameState.coins-=prices[type];
+  if(type===0)gameState.shop.hints+=15;
+  else if(type===1)gameState.shop.lives+=3;
+  else if(type===2)gameState.shop.skips++;
+  else gameState.energy=50;
+  saveState();showShop();playSound(1300,800,0.7);vibrate([120,60,120]);alert(`✅ ${names[type]} acquired!`);
+}
+
+function showLeaderboard(){
+  document.body.className="leaderboard";
+  gid("app").innerHTML=`
+  <div class="container">
+    <button onclick="home()" style="position:absolute;top:20px;left:20px;background:none;font-size:28px;color:var(--text);">🏠</button>
+    <h1>👥 GLOBAL RANKINGS</h1>
+    <div class="card" style="padding:32px;">
+      <h3 style="margin-bottom:28px;">🏆 LEGENDS TOP 10</h3>
+      ${showLB("global")}
+    </div>
+    <button onclick="showYourRank()" class="platinum">👤 My Rank</button>
+    <button onclick="home()" class="secondary">← Back to Battle</button>
+  </div>`;
+}
+
+function showYourRank(){
+  const global=load("global",[]);const playerScore=load("stats",{}).best||0;
+  const playerRank=global.findIndex(p=>p.acc<playerScore)+1;
+  showWin("👤 YOUR RANKING",playerScore,`#${playerRank||'TOP 10!'} • ${gameState.rank.toUpperCase()}`);
+}
+
+function saveLB(set,acc){
+  let d=load(set,[]);d.push({name:load("username","Legend"),acc,coins:gameState.coins,date:new Date().toISOString().slice(0,10),rank:gameState.rank,level:gameState.level,avatar:avatarIndex});
+  d.sort((a,b)=>b.acc-a.acc);save(set,d.slice(0,15));
+}
+function showLB(set){
+  return load(set,[]).map((e,i)=>{
+    const medal=i<3?`<div class="rank-medal">${i+1}🏆</div>`:'';
+    return `<div class="leaderboard-item leaderboard-rank">
+      ${medal}
+      <div style="flex:1;">
+        <div style="font-weight:900;font-size:20px;">${e.name}</div>
+        <div style="color:#64748b;font-size:14px;">Lv.${e.level} • ${e.rank}</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:28px;font-weight:900;color:var(--success);">${e.acc}%</div>
+        <div style="font-size:14px;color:#64748b;">${e.coins}⚡</div>
+      </div>
+    </div>`;
+  }).join("")||"🚀 Be the first legend!";
+}
+
+function shareScore(){
+  const stats=load("stats",{});const text=`⚡️ Guess Master ULTRA
+🎖️ ${gameState.rank.toUpperCase()} • Lv.${gameState.level}
+🏆 Best: ${stats.best||0}% • ${gameState.dailyStreak}🔥 Streak
+💰 ${gameState.coins} Coins • ${gameState.totalGames} Games
+Play now: ${location.href}
+
+#GuessMaster #MobileGaming`;
+  if(navigator.share){navigator.share({title:"Guess Master ULTRA",text,url:location.href});}else{navigator.clipboard.writeText(text);alert("📋 Legend status copied! Share everywhere!");}
+  playSound(1100,500);
+}
+
+function toggleSound(){let soundOn=!load("sound",true);save("sound",soundOn);home();}
+function achievement(name){
+  let a=load("achievements",[]);if(!a.includes(name)){a.push(name);save("achievements",a);playSound(2000,1000,0.8);setTimeout(()=>alert(`🏆 LEGENDARY ACHIEVEMENT!
+${name}`),200);}
+}
+
+function showWin(title,acc,subtitle=""){
+  updateRank();showParticles(150,10000);document.body.className="win";
+  const stats=load("stats",{});stats.wins=(stats.wins||0)+(acc===100?1:0);if(acc>stats.best)stats.best=acc;stats.totalAcc+=acc;stats.games++;save("stats",stats);
+  gid("app").innerHTML=`
+  <div class="container bounce">
+    <h1 style="background:linear-gradient(135deg,var(--success),#059669);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:48px;">${title}</h1>
+    <div class="flip-container"><div class="flip-card flipped"><div class="flip-front"></div><div class="flip-back" style="font-size:96px;">${secret}</div></div></div>
+    <h2 style="color:var(--success);font-size:64px;font-weight:900;">${acc}%</h2>
+    ${subtitle?`<p style="color:var(--text);font-size:24px;margin:32px 0;">${subtitle}</p>`:""}
+    <div style="display:flex;gap:20px;">
+      <button onclick="home()">🏠 Victory Home</button>
+      <button onclick="startClassic()" class="gold">⚔️ Battle Again</button>
+    </div>
+    <div class="energy" style="font-size:20px;margin-top:28px;">⚡ ${gameState.energy}/50 | +${Math.floor(acc*4+75)} Coins!</div>
+  </div>`;
+}
+</script>
+</body>
+</html>
